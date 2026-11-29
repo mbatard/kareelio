@@ -6,6 +6,13 @@ on:
     tags: ["v*"]
   pull_request:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      refresh_dependencies:
+        description: "Forcer la récupération des images de base et des dépendances"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -45,6 +52,8 @@ jobs:
           context: ./backend
           push: false
           load: true
+          pull: ${{ github.event_name == 'workflow_dispatch' && inputs.refresh_dependencies }}
+          no-cache: ${{ github.event_name == 'workflow_dispatch' && inputs.refresh_dependencies }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           build-args: |
@@ -95,6 +104,8 @@ jobs:
         with:
           context: ./backend
           push: true
+          pull: ${{ github.event_name == 'workflow_dispatch' && inputs.refresh_dependencies }}
+          no-cache: ${{ github.event_name == 'workflow_dispatch' && inputs.refresh_dependencies }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           build-args: |
@@ -131,6 +142,8 @@ jobs:
           context: ./frontend
           push: false
           load: true
+          pull: ${{ github.event_name == 'workflow_dispatch' && inputs.refresh_dependencies }}
+          no-cache: ${{ github.event_name == 'workflow_dispatch' && inputs.refresh_dependencies }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
@@ -179,6 +192,8 @@ jobs:
         with:
           context: ./frontend
           push: true
+          pull: ${{ github.event_name == 'workflow_dispatch' && inputs.refresh_dependencies }}
+          no-cache: ${{ github.event_name == 'workflow_dispatch' && inputs.refresh_dependencies }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
