@@ -26,7 +26,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: postgres
-          image: postgres:16.4-alpine
+          image: postgres:16.16-alpine3.24
           ports:
             - containerPort: 5432
           env:
