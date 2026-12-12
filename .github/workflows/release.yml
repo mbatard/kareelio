@@ -80,6 +80,7 @@ jobs:
             ${{ env.BACKEND_IMAGE }}:${{ steps.release.outputs.version }}
             ${{ env.BACKEND_IMAGE }}:${{ steps.release.outputs.tag }}
             ${{ env.BACKEND_IMAGE }}:sha-${{ steps.release.outputs.short_sha }}
+            ${{ env.BACKEND_IMAGE }}:build-${{ github.run_id }}-${{ github.run_attempt }}
             ${{ env.BACKEND_IMAGE }}:main
           labels: |
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
@@ -87,8 +88,8 @@ jobs:
             org.opencontainers.image.version=${{ steps.release.outputs.version }}
           build-args: |
             APP_VERSION=${{ steps.release.outputs.version }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          pull: true
+          no-cache: true
 
       - name: Build and push frontend image
         if: steps.release.outputs.released == 'true'
@@ -100,10 +101,11 @@ jobs:
             ${{ env.FRONTEND_IMAGE }}:${{ steps.release.outputs.version }}
             ${{ env.FRONTEND_IMAGE }}:${{ steps.release.outputs.tag }}
             ${{ env.FRONTEND_IMAGE }}:sha-${{ steps.release.outputs.short_sha }}
+            ${{ env.FRONTEND_IMAGE }}:build-${{ github.run_id }}-${{ github.run_attempt }}
             ${{ env.FRONTEND_IMAGE }}:main
           labels: |
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
             org.opencontainers.image.revision=${{ github.sha }}
             org.opencontainers.image.version=${{ steps.release.outputs.version }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          pull: true
+          no-cache: true
