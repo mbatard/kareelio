@@ -7,12 +7,6 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
-    inputs:
-      refresh_dependencies:
-        description: "Forcer la récupération des images de base et des dépendances"
-        required: false
-        default: false
-        type: boolean
 
 permissions:
   contents: read
@@ -44,6 +38,7 @@ jobs:
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
             type=sha,prefix=sha-
+            type=raw,value=build-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Build and push
         id: build
@@ -52,14 +47,12 @@ jobs:
           context: ./backend
           push: false
           load: true
-          pull: ${{ github.event_name == 'workflow_dispatch' && inputs.refresh_dependencies }}
-          no-cache: ${{ github.event_name == 'workflow_dispatch' && inputs.refresh_dependencies }}
+          pull: true
+          no-cache: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           build-args: |
             APP_VERSION=${{ steps.meta.outputs.version }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
 
       - name: Verify backend runtime has no shell
         run: |
@@ -98,20 +91,19 @@ jobs:
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
             type=sha,prefix=sha-
+            type=raw,value=build-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Build and push
         uses: docker/build-push-action@v7
         with:
           context: ./backend
           push: true
-          pull: ${{ github.event_name == 'workflow_dispatch' && inputs.refresh_dependencies }}
-          no-cache: ${{ github.event_name == 'workflow_dispatch' && inputs.refresh_dependencies }}
+          pull: true
+          no-cache: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           build-args: |
             APP_VERSION=${{ steps.meta.outputs.version }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
 
   build-frontend:
     name: Build Frontend
@@ -134,6 +126,7 @@ jobs:
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
             type=sha,prefix=sha-
+            type=raw,value=build-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Build and push
         id: build
@@ -142,12 +135,10 @@ jobs:
           context: ./frontend
           push: false
           load: true
-          pull: ${{ github.event_name == 'workflow_dispatch' && inputs.refresh_dependencies }}
-          no-cache: ${{ github.event_name == 'workflow_dispatch' && inputs.refresh_dependencies }}
+          pull: true
+          no-cache: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
 
       - name: Verify frontend runtime has no shell
         run: |
@@ -186,15 +177,14 @@ jobs:
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
             type=sha,prefix=sha-
+            type=raw,value=build-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Build and push
         uses: docker/build-push-action@v7
         with:
           context: ./frontend
           push: true
-          pull: ${{ github.event_name == 'workflow_dispatch' && inputs.refresh_dependencies }}
-          no-cache: ${{ github.event_name == 'workflow_dispatch' && inputs.refresh_dependencies }}
+          pull: true
+          no-cache: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
