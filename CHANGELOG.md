@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Container image builds now bypass Docker layer caches, pull the latest base images, and publish a unique tag for each workflow run.
+- Updated vulnerable transitive frontend dependencies reported by npm audit.
 - Refreshed the root npm lockfile to patched dependency releases for the release toolchain.
 - Updated vulnerable frontend runtime and build dependencies and the Go router dependency to patched releases.
 - Verification emails are now sent in the user's selected language instead of using a bilingual body and sender-derived subject language.
