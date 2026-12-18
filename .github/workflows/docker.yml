@@ -7,6 +7,12 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      refresh_dependencies:
+        description: "Récupérer les images de base et reconstruire sans le cache Docker"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -47,12 +53,14 @@ jobs:
           context: ./backend
           push: false
           load: true
-          pull: true
-          no-cache: true
+          pull: ${{ github.event_name == 'workflow_dispatch' && inputs.refresh_dependencies }}
+          no-cache: ${{ github.event_name == 'workflow_dispatch' && inputs.refresh_dependencies }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           build-args: |
             APP_VERSION=${{ steps.meta.outputs.version }}
+          cache-from: type=gha,scope=backend
+          cache-to: type=gha,mode=max,scope=backend
 
       - name: Verify backend runtime has no shell
         run: |
@@ -98,12 +106,14 @@ jobs:
         with:
           context: ./backend
           push: true
-          pull: true
-          no-cache: true
+          pull: ${{ github.event_name == 'workflow_dispatch' && inputs.refresh_dependencies }}
+          no-cache: ${{ github.event_name == 'workflow_dispatch' && inputs.refresh_dependencies }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           build-args: |
             APP_VERSION=${{ steps.meta.outputs.version }}
+          cache-from: type=gha,scope=backend
+          cache-to: type=gha,mode=max,scope=backend
 
   build-frontend:
     name: Build Frontend
@@ -135,10 +145,12 @@ jobs:
           context: ./frontend
           push: false
           load: true
-          pull: true
-          no-cache: true
+          pull: ${{ github.event_name == 'workflow_dispatch' && inputs.refresh_dependencies }}
+          no-cache: ${{ github.event_name == 'workflow_dispatch' && inputs.refresh_dependencies }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha,scope=frontend
+          cache-to: type=gha,mode=max,scope=frontend
 
       - name: Verify frontend runtime has no shell
         run: |
@@ -184,7 +196,9 @@ jobs:
         with:
           context: ./frontend
           push: true
-          pull: true
-          no-cache: true
+          pull: ${{ github.event_name == 'workflow_dispatch' && inputs.refresh_dependencies }}
+          no-cache: ${{ github.event_name == 'workflow_dispatch' && inputs.refresh_dependencies }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha,scope=frontend
+          cache-to: type=gha,mode=max,scope=frontend

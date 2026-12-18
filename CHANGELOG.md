@@ -17,7 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Updated the PostgreSQL container image to `postgres:16.16-alpine3.24`.
-- Container image builds now bypass Docker layer caches, pull the latest base images, and publish a unique tag for each workflow run.
+- Container image builds use BuildKit layer caches by default and publish a unique tag per workflow run; manual Docker workflow runs can pull fresh base images and rebuild without the cache.
 - Updated vulnerable transitive frontend dependencies reported by npm audit.
 - Refreshed the root npm lockfile to patched dependency releases for the release toolchain.
 - Updated vulnerable frontend runtime and build dependencies and the Go router dependency to patched releases.
