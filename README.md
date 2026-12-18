@@ -203,7 +203,7 @@ kubectl apply -f ingress.yaml
 
 ## Docker Images
 
-Images are published to GitHub Container Registry on every push to `main` and on version tags.
+Images are published to GitHub Container Registry on every push to `main` and on version tags. You can also rebuild and publish them manually from the Docker workflow.
 
 | Image | GHCR |
 |-------|------|
@@ -216,6 +216,8 @@ Pull:
 docker pull ghcr.io/mbatard/kareelio-backend:main
 docker pull ghcr.io/mbatard/kareelio-frontend:main
 ```
+
+To rebuild and publish both images manually, run **Actions → Docker → Run workflow** on the desired branch. Builds use the Docker layer cache by default. Enable **Récupérer les images de base et reconstruire sans le cache Docker** to pull fresh base images and rebuild without the cache.
 
 ## Project Structure
 
