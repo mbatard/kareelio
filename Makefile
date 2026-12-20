@@ -1,4 +1,4 @@
-.PHONY: dev build test lint migrate clean help deploy deploy-status deploy-logs
+.PHONY: dev build test lint govulncheck actionlint migrate clean help deploy deploy-status deploy-logs
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-20s\033[0m %s\n", $$1, $$2}'
@@ -38,6 +38,12 @@ lint-backend: ## Lint backend
 
 lint-frontend: ## Lint frontend
 	cd frontend && npm run lint
+
+govulncheck: ## Scan Go code and dependencies for known vulnerabilities
+	cd backend && go tool govulncheck ./...
+
+actionlint: ## Lint GitHub Actions workflow files
+	cd backend && go tool actionlint ../.github/workflows/*.yml
 
 migrate: ## Run database migrations
 	cd backend && go run ./cmd/server migrate
