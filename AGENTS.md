@@ -101,7 +101,7 @@ make deploy-logs
 ## Structure du Projet
 
 ```
-backend/          Go 1.26, chi router, pgx, bcrypt
+backend/          Go 1.27.5, chi router, pgx, bcrypt
   cmd/server/     Point d'entrée
   internal/       Handlers, middleware, models, repository, validation, config, mailer
   migrations/     SQL migrations (001-xxx.up.sql / .down.sql)

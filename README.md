@@ -9,7 +9,7 @@ Job application tracker — manage your job search in one place.
 
 ## Stack
 
-- **Backend**: Go 1.26, chi router, PostgreSQL 16, bcrypt, HttpOnly session cookies
+- **Backend**: Go 1.27.5, chi router, PostgreSQL 16, bcrypt, HttpOnly session cookies
 - **Frontend**: React 18, TypeScript, Vite, TailwindCSS, i18next
 - **Database**: PostgreSQL 16
 - **Local deployment**: Docker Compose
@@ -90,7 +90,7 @@ Default admin credentials:
 
 ### Prerequisites
 
-- Go 1.26+
+- Go 1.27.5+
 - Node.js 20+
 - PostgreSQL 16+ (or use Docker)
 
@@ -116,6 +116,8 @@ npm run dev
 make test            # Run all tests
 make test-backend    # Backend only
 make test-frontend   # Frontend only
+make govulncheck     # Scan Go code and dependencies for known vulnerabilities
+make actionlint      # Lint GitHub Actions workflows
 ```
 
 ### Lint
